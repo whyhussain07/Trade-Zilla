@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TradeZilla Local</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
+<title>My FX Book</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head>
 <body>
 <aside class="sidebar">
-  <div class="brand"><div class="logo">Z</div><div><h1>TradeZilla</h1><p>Local Trading OS</p></div><span class="beta">LOCAL</span></div>
-  <div class="profile-card"><div class="avatar">MH</div><div><b>Muhammad Hussain</b><p>Prop firm journal</p></div><span class="online"></span></div>
-  <label class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Search trades, notes, playbooks"><kbd>Ctrl K</kbd></label>
+  <div class="brand"><div class="logo">FX</div><div><h1>My <span>FX</span> Book</h1></div><span class="beta">LOCAL</span></div>
+  <div class="profile-card"><div class="avatar">MH</div><div><b>Muhammad Hussain</b><p>Profile</p></div><span class="online"></span></div>
   <p class="menu-label">MENU</p>
   <nav id="nav"></nav>
   <div class="sidecard"><div class="sidecard-top"><span class="flame">◆</span><b id="streakText">0 journal days</b></div><p>Journal every trade. No setup means no trade.</p><div class="progress"><i></i></div><button class="primary" onclick="openTradeModal()">+ Add Trade</button></div>
@@ -14,12 +13,13 @@
 <main>
 <header class="topbar">
   <div class="title-wrap"><h2 id="viewTitle">Dashboard</h2><p id="viewSub">Your complete local trading system. No sign in. No limits.</p></div>
-  <div class="actions">
+  <label class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Search..."><kbd>Ctrl K</kbd></label>
+  <div class="actions"><span class="clock-pill" id="clockPill"></span><span class="streak-pill" id="streakPill">◆ 0</span>
     <button class="icon-btn" title="Daily review" onclick="quickAction('journal')">▦</button>
     <button class="ghost" onclick="exportJSON()">Export</button>
     <button class="icon-btn" id="notifBtn" title="Notifications">♢<span id="notifCount"></span></button>
     <button class="icon-btn" id="themeBtn" title="Theme">◐</button>
-    <button class="primary quick" onclick="openTradeModal()">+ Quick Action</button>
+    <button class="icon-btn quick" title="Quick Actions" onclick="openTradeModal()">+</button>
     <div class="header-avatar">MH</div>
   </div>
 </header>

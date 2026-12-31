@@ -1,4 +1,4 @@
-# TradeZilla Local
+# My FX Book
 
 Full local trading journal system. No sign in. No payment. No limitations.
 
