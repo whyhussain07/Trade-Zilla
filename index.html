@@ -1,88 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TradeZilla System</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeZilla Local</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="topbar"><div><h1>TradeZilla System</h1><p>Local trading journal. Protect the account first.</p></div><div class="actions"><button id="exportCsvBtn">Export CSV</button><button id="exportJsonBtn">Export JSON</button><label class="fileBtn">Import<input id="importInput" type="file" accept=".csv,.json" hidden></label></div></header>
-<nav class="tabs">
-<button data-tab="dashboard" class="active">Dashboard</button><button data-tab="trades">Trade View</button><button data-tab="calendar">Calendar</button><button data-tab="reports">Reports</button><button data-tab="notebook">Notebook</button><button data-tab="playbooks">Playbooks</button><button data-tab="replay">Trade Replay</button><button data-tab="backtesting">Backtesting</button><button data-tab="propfirm">Prop Firm</button><button data-tab="daily">Daily Tracker</button><button data-tab="payouts">Payouts</button><button data-tab="rules">Rules</button>
-</nav>
+<aside class="sidebar">
+<div class="brand"><div class="logo">TZ</div><div><h1>TradeZilla</h1><p>Local Trading OS</p></div></div>
+<input id="globalSearch" placeholder="Search trades notes playbooks">
+<nav id="nav"></nav>
+<div class="sidecard"><b id="streakText">0 day streak</b><p>Journal every trade. No setup means no trade.</p><button onclick="openTradeModal()">+ Add Trade</button></div>
+</aside>
 <main>
-<section id="dashboard" class="tab active">
-<div class="cards">
-<div class="card"><span>Total Trades</span><strong id="statTotal">0</strong></div><div class="card"><span>Win Rate</span><strong id="statWinRate">0%</strong></div><div class="card"><span>Net Profit</span><strong id="statNet">$0</strong></div><div class="card"><span>Profit Factor</span><strong id="statPf">0</strong></div><div class="card"><span>Expectancy</span><strong id="statExpectancy">$0</strong></div><div class="card"><span>Rule Breaks</span><strong id="statBreaks">0</strong></div><div class="card"><span>Best Trade</span><strong id="statBest">$0</strong></div><div class="card"><span>Current Streak</span><strong id="statStreak">0</strong></div>
-</div>
-<div class="panel"><h2>Equity Curve</h2><canvas id="equityChart" width="1000" height="320"></canvas></div>
-<div class="panel"><h2>Quick Trade Entry</h2>
-<form id="tradeForm" class="formGrid">
-<input type="hidden" name="id">
-<label>Date<input name="date" type="date" required></label>
-<label>Pair<input name="pair" placeholder="XAUUSD" required></label>
-<label>Direction<select name="direction"><option>Long</option><option>Short</option></select></label>
-<label>Strategy<input name="strategy" placeholder="Gold Breakout"></label>
-<label>Setup<input name="setup" placeholder="Breakout Retest" required></label>
-<label>Tags<input name="tags" placeholder="clean entry, London, revenge"></label>
-<label>Entry Price<input name="entry" type="number" step="0.00001"></label>
-<label>Exit Price<input name="exit" type="number" step="0.00001"></label>
-<label>Stop Loss<input name="stopLoss" type="number" step="0.00001"></label>
-<label>Take Profit<input name="takeProfit" type="number" step="0.00001"></label>
-<label>Setup Present<select name="setupPresent"><option>Yes</option><option>No</option></select></label>
-<label>Risk $<input name="risk" type="number" step="0.01"></label>
-<label>Result $<input name="result" type="number" step="0.01" required></label>
-<label>Emotion<select name="emotion"><option>Calm</option><option>Confident</option><option>Fear</option><option>Greed</option><option>Angry</option><option>Revenge</option><option>FOMO</option></select></label>
-<label>Followed Rules<select name="followedRules"><option>Yes</option><option>No</option></select></label>
-<label>Mistake<input name="mistake" placeholder="None"></label>
-<label class="wide">Lesson<textarea name="lesson" placeholder="What did this trade teach you"></textarea></label>
-<div class="wide row"><button class="primary">Save Trade</button><button type="button" id="resetFormBtn">Clear</button><button type="button" id="sampleBtn">Add Sample Trades</button></div>
-</form></div>
-</section>
-
-<section id="trades" class="tab"><div class="panel"><h2>Trade View</h2>
-<div class="filters"><input id="filterPair" placeholder="Filter pair"><select id="filterResult"><option value="">All Results</option><option value="win">Wins</option><option value="loss">Losses</option><option value="be">Breakeven</option></select><select id="filterRules"><option value="">All Rules</option><option value="Yes">Followed Rules</option><option value="No">Rule Breaks</option></select><input id="filterSearch" placeholder="Search setup strategy tags mistake"></div>
-<div class="tableWrap"><table><thead><tr><th>Date</th><th>Pair</th><th>Dir</th><th>Strategy</th><th>Setup</th><th>Tags</th><th>Entry</th><th>Exit</th><th>Risk</th><th>Result</th><th>R</th><th>Emotion</th><th>Rules</th><th>Mistake</th><th>Actions</th></tr></thead><tbody id="tradeRows"></tbody></table></div></div></section>
-
-<section id="calendar" class="tab"><div class="panel"><div class="row between"><h2 id="calendarTitle">Calendar</h2><div><button id="prevMonthBtn">Previous</button><button id="nextMonthBtn">Next</button></div></div><div id="calendarGrid" class="calendarGrid"></div></div></section>
-
-<section id="reports" class="tab"><div class="grid2">
-<div class="panel"><h2>By Pair</h2><div id="analyticsPair"></div></div>
-<div class="panel"><h2>By Strategy</h2><div id="analyticsStrategy"></div></div>
-<div class="panel"><h2>By Setup</h2><div id="analyticsSetup"></div></div>
-<div class="panel"><h2>By Tag</h2><div id="analyticsTags"></div></div>
-<div class="panel"><h2>By Mistake</h2><div id="analyticsMistake"></div></div>
-<div class="panel"><h2>By Emotion</h2><div id="analyticsEmotion"></div></div>
-<div class="panel"><h2>Day View Report</h2><div id="analyticsDay"></div></div>
-<div class="panel"><h2>Discipline Report</h2><div id="disciplineReport"></div></div>
-</div></section>
-
-<section id="notebook" class="tab"><div class="panel"><h2>Notebook</h2>
-<form id="notebookForm" class="formGrid"><label>Date<input name="date" type="date" required></label><label>Type<select name="type"><option>Pre Market Plan</option><option>Post Session Review</option><option>Daily Journal</option><option>Weekly Review</option><option>Loss Recap</option></select></label><label class="wide">Title<input name="title" placeholder="Today plan"></label><label class="wide">Notes<textarea name="body" rows="6" placeholder="Bias levels invalidation mindset rules"></textarea></label><button class="primary">Save Note</button></form>
-<div id="notebookList"></div></div></section>
-
-<section id="playbooks" class="tab"><div class="panel"><h2>Playbooks and Strategies</h2>
-<form id="playbookForm" class="formGrid"><label>Strategy Name<input name="name" required placeholder="Gold Breakout"></label><label>Market<input name="market" placeholder="XAUUSD"></label><label>Session<input name="session" placeholder="London New York"></label><label>Risk Rule<input name="riskRule" placeholder="0.25 percent max"></label><label class="wide">Entry Rules<textarea name="entryRules" rows="4"></textarea></label><label class="wide">Exit Rules<textarea name="exitRules" rows="4"></textarea></label><label class="wide">Invalidation<textarea name="invalidation" rows="3"></textarea></label><button class="primary">Save Playbook</button></form>
-<div id="playbookList"></div></div></section>
-
-<section id="replay" class="tab"><div class="panel"><h2>Trade Replay</h2><p>Select a trade. Replay uses stored entry exit stop loss take profit and result data. This is a local placeholder until candle data is imported.</p>
-<select id="replaySelect"></select><div class="row"><button id="replayPlayBtn" class="primary">Play Replay</button><button id="replayResetBtn">Reset</button></div>
-<canvas id="replayChart" width="1000" height="360"></canvas><div id="replayInfo"></div></div></section>
-
-<section id="backtesting" class="tab"><div class="panel"><h2>Backtesting Journal</h2>
-<form id="backtestForm" class="formGrid"><label>Date<input name="date" type="date" required></label><label>Strategy<input name="strategy" required></label><label>Pair<input name="pair" required></label><label>Trades Tested<input name="trades" type="number"></label><label>Wins<input name="wins" type="number"></label><label>Net R<input name="netR" type="number" step="0.01"></label><label class="wide">Notes<textarea name="notes" rows="4"></textarea></label><button class="primary">Save Backtest</button></form>
-<div class="tableWrap"><table><thead><tr><th>Date</th><th>Strategy</th><th>Pair</th><th>Trades</th><th>Wins</th><th>Win Rate</th><th>Net R</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="backtestRows"></tbody></table></div></div></section>
-
-<section id="propfirm" class="tab"><div class="panel"><h2>Prop Firm Account Tracker</h2>
-<form id="propForm" class="formGrid"><label>Firm<input name="firm" placeholder="Shark Funded" required></label><label>Account Size<input name="size" type="number" step="0.01"></label><label>Status<select name="status"><option>Active</option><option>Passed</option><option>Funded</option><option>Breached</option><option>Blown</option></select></label><label>Fee Paid<input name="fee" type="number" step="0.01"></label><label>Reset Fee<input name="resetFee" type="number" step="0.01"></label><label>Payout Received<input name="payout" type="number" step="0.01"></label><label>Daily Drawdown %<input name="dailyDd" type="number" step="0.01"></label><label>Max Drawdown %<input name="maxDd" type="number" step="0.01"></label><label>Current Drawdown Left %<input name="ddLeft" type="number" step="0.01"></label><label class="wide">Notes<input name="notes"></label><button class="primary">Save Account</button></form>
-<p class="big">Net Prop Firm Profit <strong id="propNet">$0</strong></p>
-<div class="tableWrap"><table><thead><tr><th>Firm</th><th>Size</th><th>Status</th><th>Fees</th><th>Payout</th><th>Net</th><th>DD Left</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="propRows"></tbody></table></div></div></section>
-
-<section id="daily" class="tab"><div class="panel"><h2>Daily Tracker</h2>
-<form id="dailyForm" class="formGrid"><label>Date<input name="date" type="date" required></label><label>Start Balance<input name="startBalance" type="number" step="0.01"></label><label>End Balance<input name="endBalance" type="number" step="0.01"></label><label>Lowest Equity<input name="lowestEquity" type="number" step="0.01"></label><label>Notes<input name="notes"></label><button class="primary">Save Day</button></form>
-<div class="tableWrap"><table><thead><tr><th>Date</th><th>Start</th><th>End</th><th>Daily Profit</th><th>Lowest Equity</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="dailyRows"></tbody></table></div></div></section>
-
-<section id="payouts" class="tab"><div class="panel"><h2>Payout Tracker</h2>
-<form id="payoutForm" class="formGrid"><label>Date<input name="date" type="date" required></label><label>Account<input name="account"></label><label>Profit<input name="profit" type="number" step="0.01"></label><label>Split %<input name="split" type="number" step="0.01"></label><label>Received<input name="received" type="number" step="0.01"></label><button class="primary">Save Payout</button></form>
-<p class="big">Total Received <strong id="payoutTotal">$0</strong></p>
-<div class="tableWrap"><table><thead><tr><th>Date</th><th>Account</th><th>Profit</th><th>Split</th><th>Received</th><th>Actions</th></tr></thead><tbody id="payoutRows"></tbody></table></div></div></section>
-
-<section id="rules" class="tab"><div class="panel"><h2>Trading Rules</h2><ol class="rulesList"><li>Journal every trade before entry and after exit.</li><li>No setup means no trade.</li><li>After 2 stop losses close the platform for the day.</li><li>After daily profit target close the platform for the day.</li><li>No revenge trade. No recovery trade.</li><li>Risk stays fixed before entry.</li><li>No new account purchase without waiting 24 hours.</li><li>Weekly review best setup worst mistake and most broken rule.</li></ol><h3>Your Custom Rules</h3><textarea id="customRules" rows="8"></textarea><button id="saveRulesBtn" class="primary">Save Rules</button></div></section>
+<header class="topbar"><div><h2 id="viewTitle">Dashboard</h2><p id="viewSub">Your complete local trading system. No sign in. No limits.</p></div>
+<div class="actions"><button onclick="quickAction('journal')">Daily Review</button><button onclick="exportJSON()">Export</button><button id="notifBtn">Notifications <span id="notifCount"></span></button><button id="themeBtn">Theme</button></div></header>
+<section id="app"></section>
 </main>
-<footer>Data saves in this browser with localStorage. Export JSON regularly for backup.</footer>
+<div id="modal" class="modal hidden"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<input type="file" id="importFile" accept=".csv,.json" hidden>
 <script src="app.js"></script></body></html>
